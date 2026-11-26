@@ -1,4 +1,7 @@
-<?php require '../config/database.php';
+<?php
+//Correção do chamado: erro ao cadastrar//
+
+require '../config/database.php';
 $id = (int)($_POST['id'] ?? 0);
 $d = [trim($_POST['titulo'] ?? ''), trim($_POST['descricao'] ?? ''), trim($_POST['responsavel'] ?? ''), $_POST['categoria'] ?? 'Geral', $_POST['prazo'] ?? date('Y-m-d'), $_POST['prioridade'] ?? 'Média', $_POST['status'] ?? 'Pendente'];
 if ($d[0] === '') {
