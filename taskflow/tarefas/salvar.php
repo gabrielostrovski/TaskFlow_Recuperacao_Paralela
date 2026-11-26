@@ -1,5 +1,6 @@
 <?php
 //Correção do chamado: erro ao cadastrar//
+//Correção do chamado: Edição não atualiza o status//
 
 require '../config/database.php';
 $id = (int)($_POST['id'] ?? 0);
