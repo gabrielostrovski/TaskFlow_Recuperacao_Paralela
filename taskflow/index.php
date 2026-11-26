@@ -1,10 +1,13 @@
-<?php require 'config/database.php';
+<?php 
+//Correção do chamado: Indicador de prioridade incorreto//
+
+require 'config/database.php';
 $pageTitle = 'Dashboard';
 $total = $pdo->query('SELECT COUNT(*) FROM tarefas')->fetchColumn();
 $andamento = $pdo->query("SELECT COUNT(*) FROM tarefas WHERE status='Em andamento'")->fetchColumn();
 $concluidas = $pdo->query("SELECT COUNT(*) FROM tarefas WHERE status='Concluido'")->fetchColumn(); 
 $abertos = $pdo->query("SELECT COUNT(*) FROM chamados WHERE status='Aberto'")->fetchColumn();
-$prioritarias = $pdo->query("SELECT COUNT(*) FROM tarefas WHERE prioridade IN ('Média','Alta')")->fetchColumn();
+$prioritarias = $pdo->query("SELECT COUNT(*) FROM tarefas WHERE prioridade='Alta' AND status IN ('Pendente','Em andamento')")->fetchColumn();
 $recentes = $pdo->query('SELECT * FROM tarefas ORDER BY id DESC LIMIT 5')->fetchAll();
 require 'includes/header.php'; ?><div class="head">
     <div>
